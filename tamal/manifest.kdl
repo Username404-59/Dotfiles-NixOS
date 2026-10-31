@@ -175,6 +175,12 @@ inputs {
       $ bash -c "curl -sL https://www.ableton.com/en/release-notes/live-12/ | grep -oE '12\\.[0-9]+\\.[0-9]+' | head -1"
     }
   }
+  hyprland-fork {
+    git {
+      repository "https://github.com/Username404-59/Hyprland.git"
+      branch "feature-clamped-center"
+    }
+  }
 
   // Other patches
 
