@@ -38,6 +38,7 @@
   security.run0 = {
     enable = true;
     sudo-shim.enable = true;
+    persistentAuth.enable = true;
   };
   home-manager.sharedModules = [({
     home.shellAliases.sudo = "sudo --run0-extra-arg '--background='";
