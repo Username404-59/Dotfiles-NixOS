@@ -40,8 +40,12 @@
     sudo-shim.enable = true;
     persistentAuth.enable = true;
   };
+  system.tools.nixos-rebuild.enableRun0Elevation = true;
   home-manager.sharedModules = [({
-    home.shellAliases.sudo = "sudo --run0-extra-arg '--background='";
+    home.shellAliases = {
+      sudo = "sudo --run0-extra-arg '--background='";
+      nixos-rebuild = "command nixos-rebuild --elevate=run0 --ask-elevate-password";
+    };
   })];
 
   security.wrappers = lib.mkMerge [
