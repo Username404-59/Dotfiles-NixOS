@@ -125,6 +125,7 @@ in
         (extension "buster-captcha-solver" "{e58d3966-3d76-4cd9-8552-1582fbc800c1}" "menupanel")
         (extension "consent-o-matic" "gdpr@cavi.au.dk" "menupanel")
         (extension "don-t-fuck-with-paste" "DontFuckWithPaste@raim.ist" "menupanel")
+        (extension "clearurls" "{74145f27-f039-47ce-a470-a662b129930a}" "menupanel")
 
         # Website specific stuff
         (extension "lovely-forks" "github-forks-addon@musicallyut.in" "menupanel")
