@@ -9,6 +9,7 @@ let
 in
 {
   documentation.nixos.enable = false; # In case something's documentation is making nixos-rebuild fail
+  systemd.user.settings.Manager.DefaultTimeoutStopSec = "10s"; # Avoids buggy stuff making shutdown slow as f*ck
 
   # Fixes for things broken by system.etc.overlay.mutable (from modules/filesystems.nix)
   systemd.tmpfiles.rules = [
