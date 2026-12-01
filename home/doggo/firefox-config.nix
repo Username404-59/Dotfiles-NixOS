@@ -89,6 +89,7 @@ in
         "browser.newtabpage.activity-stream.widgets.enabled" = lock-false;
         "browser.aboutConfig.showWarning" = lock-false;
         "middlemouse.paste" = lock-false;
+        "browser.translations.automaticallyPopup" = lock-false;
 
         "browser.nova.enabled" = true; # Enables ugly new interface # TODO remove once it is default
 
