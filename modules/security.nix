@@ -39,8 +39,10 @@
     enable = true;
     sudo-shim.enable = true;
   };
+  system.tools.nixos-rebuild.enableRun0Elevation = true;
   environment.shellAliases = {
     sudo = "sudo --run0-extra-arg '--background='";
+    nixos-rebuild = "command nixos-rebuild --elevate=run0 --ask-elevate-password";
   };
 
   security.wrappers = lib.mkMerge [
