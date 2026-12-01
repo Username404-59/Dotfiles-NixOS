@@ -124,6 +124,7 @@ in
         (extension "re-enable-right-click" "{278b0ae0-da9d-4cc6-be81-5aa7f3202672}" "navbar")
         (extension "buster-captcha-solver" "{e58d3966-3d76-4cd9-8552-1582fbc800c1}" "menupanel")
         (extension "consent-o-matic" "gdpr@cavi.au.dk" "menupanel")
+        (extension "don-t-fuck-with-paste" "DontFuckWithPaste@raim.ist" "menupanel")
 
         # Website specific stuff
         (extension "lovely-forks" "github-forks-addon@musicallyut.in" "menupanel")
