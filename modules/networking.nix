@@ -28,6 +28,15 @@
       };
     };
 
+    nameservers = [
+      # FDN DNS addresses
+      "80.67.169.12#ns0.fdn.fr" "2001:910:800::12#ns0.fdn.fr"
+      "80.67.169.40#ns1.fdn.fr" "2001:910:800::40#ns1.fdn.fr"
+      # Cloudflare DNS addresses
+      "1.1.1.2#security.cloudflare-dns.com" "2606:4700:4700::1112#security.cloudflare-dns.com"
+      "1.0.0.2#security.cloudflare-dns.com" "2606:4700:4700::1002#security.cloudflare-dns.com"
+    ];
+
     firewall = {
       allowedTCPPorts = [
         57621 # Spotify discovery port
@@ -65,5 +74,12 @@
 
   services.blueman.enable = true;
 
-  services.resolved.enable = true;
+  services.resolved = {
+    enable = true;
+    settings.Resolve = {
+      DNSSEC = true;
+      DNSOverTLS = true;
+      Domains = [ "~." ]; # Matches everything to avoid router nameserver
+    };
+  };
 }
