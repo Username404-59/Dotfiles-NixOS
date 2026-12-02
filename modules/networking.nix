@@ -78,7 +78,7 @@
     enable = true;
     settings.Resolve = {
       DNSSEC = true;
-      DNSOverTLS = true;
+      DNSOverTLS = "opportunistic";
       Domains = [ "~." ]; # Matches everything to avoid router nameserver
     };
   };
