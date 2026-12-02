@@ -9,6 +9,25 @@
       plugins = with pkgs; [
         networkmanager-openvpn
       ];
+
+      dispatcherScripts = [
+        { # Alternative to 'services.resolved.settings.Resolve.Domains = [ "~." ]', to use VPN DNS when available
+          source = pkgs.writeShellScript "ignore-dhcp-dns" ''
+            IFACE="$1"
+            ACTION="$2"
+            UUID="$CONNECTION_UUID"
+
+            # Skip VPN connections so they keep their pushed DNS/domains
+            [ "$CONNECTION_TYPE" = "vpn" ] || [ "$CONNECTION_TYPE" = "wireguard" ] && exit 0
+
+            if [ "$ACTION" = "up" ] && [ -n "$UUID" ]; then
+              ${config.networking.networkmanager.package}/bin/nmcli connection modify uuid "$UUID" \
+                ipv4.ignore-auto-dns yes \
+                ipv6.ignore-auto-dns yes || true
+            fi
+          '';
+        }
+      ];
     };
 
     wireless.iwd.settings = {
@@ -79,7 +98,6 @@
     settings.Resolve = {
       DNSSEC = true;
       DNSOverTLS = "opportunistic";
-      Domains = [ "~." ]; # Matches everything to avoid router nameserver
     };
   };
 }
