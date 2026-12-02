@@ -18,13 +18,21 @@
             UUID="$CONNECTION_UUID"
 
             # Skip VPN connections so they keep their pushed DNS/domains
-            [ "$CONNECTION_TYPE" = "vpn" ] || [ "$CONNECTION_TYPE" = "wireguard" ] && exit 0
+            case "$CONNECTION_TYPE" in
+              vpn|wireguard|tun)
+                exit 0
+                ;;
+            esac
 
-            if [ "$ACTION" = "up" ] && [ -n "$UUID" ]; then
-              ${config.networking.networkmanager.package}/bin/nmcli connection modify uuid "$UUID" \
-                ipv4.ignore-auto-dns yes \
-                ipv6.ignore-auto-dns yes || true
-            fi
+            case "$ACTION" in
+              up|dhcp4-change|dhcp6-change)
+                if [ -n "$UUID" ]; then
+                  ${config.networking.networkmanager.package}/bin/nmcli connection modify uuid "$UUID" \
+                    ipv4.ignore-auto-dns yes \
+                    ipv6.ignore-auto-dns yes || true
+                fi
+                ;;
+            esac
           '';
         }
       ];
