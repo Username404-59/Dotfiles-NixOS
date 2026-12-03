@@ -24,7 +24,7 @@
     ];
   in {
     boot.kernelPackages = lib.mkOverride 49 pkgs.cachyosKernels.linuxPackages-cachyos-eac;
-    hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.latest;
+    hardware.nvidia.package = lib.mkForce config.boot.kernelPackages.nvidiaPackages.latest;
 
     boot.kernelParams = lib.mkAfter [
       "lockdown=integrity"
