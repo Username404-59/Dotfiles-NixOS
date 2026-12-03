@@ -3,10 +3,16 @@
 {
   systemd.package = pkgs.cachyosKernels.systemd-with-signed-bootloader;
 
+  /*
+  * sudo sbctl create-keys
+  * sudo sbctl enroll-keys --microsoft --firmware-builtin --custom --ignore-immutable
+  * sudo nixos-rebuild boot --install-bootloader
+  */
   systemd.tmpfiles.rules = let
     cachyos-eac-signing-key = pkgs.callPackage "${nixtamal.nix-cachyos-kernel}/eac/cachyos-key.nix" {};
   in [
     "C ${config.boot.loader.efi.efiSysMountPoint}/cachyos-eac-ca.der 0644 root root - ${cachyos-eac-signing-key}/cachyos-eac-ca.der"
+    "C /var/lib/sbctl/keys/custom/db/cachyos-eac-ca.der 0400 root root - ${cachyos-eac-signing-key}/cachyos-eac-ca.der"
   ];
 
   specialisation.easy-anti-cheat.configuration = { # TODO Include in default config when NixOS finally supports secureboot with its own keys
