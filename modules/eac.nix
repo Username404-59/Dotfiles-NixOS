@@ -1,0 +1,30 @@
+{ pkgs, lib, config, isLaptop, ... }:
+
+{
+  systemd.package = pkgs.cachyosKernels.systemd-with-signed-bootloader;
+
+  specialisation.easy-anti-cheat.configuration = { # TODO Include in default config when NixOS finally supports secureboot with its own keys
+    boot.kernelPackages = lib.mkOverride 49 pkgs.cachyosKernels.linuxPackages-cachyos-eac;
+    hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.latest;
+
+    boot.kernelParams = lib.mkAfter [
+      "lockdown=integrity"
+      "lsm=landlock,lockdown,yama,integrity,bpf"
+      "iommu.passthrough=0"
+      "intel_iommu=on"
+      "amd_iommu=on"
+      "module.sig_enforce=1"
+      "sysctl.kernel.kexec_load_disabled=1"
+
+      "cpufreq.default_governor=${if isLaptop then "schedutil" else "performance"}" # See below
+    ];
+    boot.kexec.enable = false;
+
+    # Can't build anything since this is a repackaged binary kernel
+    boot.kernelPatches = lib.mkForce [ ];
+    boot.extraModulePackages = lib.mkForce [ ];
+
+    # Other stuff broken by binary repackage
+    powerManagement.cpuFreqGovernor = lib.mkForce null; # non-null values pull in cpupower which is broken
+  };
+}

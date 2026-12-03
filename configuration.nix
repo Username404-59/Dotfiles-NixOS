@@ -80,6 +80,7 @@ in
       ./modules/ananicy.nix
       ./modules/printing.nix
       ./modules/virtualisation.nix
+      ./modules/eac.nix
 
       ./common/amd-ai-config.nix
       ./common/neovim-config.nix

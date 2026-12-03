@@ -1,28 +1,15 @@
 { pkgs, lib, config, nixtamal, ... }:
 
-let
-  lanzaboote = import nixtamal.lanzaboote { inherit pkgs; };
-in
 {
-  imports = [ lanzaboote.nixosModules.lanzaboote ];
-
   catppuccin.plymouth.enable = false;
 
   system.nixos-init.enable = true; # Note: doesn't run system.activationScripts as of writing
 
   # Bootloader.
   boot = {
-    lanzaboote = { # TODO Replace lanzaboot with upstream stuff when secureboot is in nixpkgs (e.g microsoft shim)
-      enable = true;
-      pkiBundle = "/var/lib/sbctl";
-      autoGenerateKeys.enable = true;
-      autoEnrollKeys.enable = true;
-      autoEnrollKeys.autoReboot = false; # Better idea to disable this because my fscrypt encryption stuff could be running
-    };
-
     loader = {
       grub.enable = false;
-      systemd-boot.enable = lib.mkForce (!config.boot.lanzaboote.enable); # Has to be disabled for lanzaboote (as of writing)
+      systemd-boot.enable = true;
 
       efi.canTouchEfiVariables = true;
 
