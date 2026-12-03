@@ -15,7 +15,14 @@
     "C /var/lib/sbctl/keys/custom/db/cachyos-eac-ca.der 0400 root root - ${cachyos-eac-signing-key}/cachyos-eac-ca.der"
   ];
 
-  specialisation.easy-anti-cheat.configuration = { # TODO Include in default config when NixOS finally supports secureboot with its own keys
+  specialisation.easy-anti-cheat.configuration = let # TODO Include in default config when NixOS finally supports secureboot with its own keys
+    service_name = "easyanticheat_eos";
+    service_binary = "/usr/local/bin/${service_name}";
+    service_libraries = [
+      pkgs.systemd
+      pkgs.stdenv.cc.cc.lib
+    ];
+  in {
     boot.kernelPackages = lib.mkOverride 49 pkgs.cachyosKernels.linuxPackages-cachyos-eac;
     hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.latest;
 
@@ -44,5 +51,43 @@
 
     # Other stuff broken by binary repackage
     powerManagement.cpuFreqGovernor = lib.mkForce null; # non-null values pull in cpupower which is broken
+
+    # --- EAC service ---
+
+    # Needed by EAC installer
+    security.polkit.enablePkexecWrapper = true;
+
+    programs.nix-ld.libraries = service_libraries;
+
+    # Directories the installer writes into
+    systemd.tmpfiles.rules = [
+      "d /usr/local/bin 0755 root root -"
+      "d /usr/lib/systemd/system/sockets.target.d 0755 root root -"
+    ];
+
+    systemd.sockets.${service_name} = {
+      wantedBy = [ "sockets.target" ];
+      socketConfig.ListenSequentialPacket = "@${service_name}";
+    };
+
+    systemd.services.${service_name} = {
+      description = "Easy Anti-Cheat (Epic Online Services)";
+      requires = [ "${service_name}.socket" ];
+      startLimitIntervalSec = 10;
+      startLimitBurst = 20;
+      # Does nothing until the launcher has installed the binary
+      unitConfig.ConditionPathExists = service_binary;
+      environment = {
+        EAC_MODE_SERVICE = "1";
+        NIX_LD = pkgs.stdenv.cc.bintools.dynamicLinker;
+        NIX_LD_LIBRARY_PATH = lib.makeLibraryPath service_libraries;
+      };
+      serviceConfig = {
+        ExecStart = service_binary;
+        Type = "notify";
+        NonBlocking = true;
+        TimeoutStartSec = 10;
+      };
+    };
   };
 }
