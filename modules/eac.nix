@@ -19,7 +19,7 @@
     service_name = "easyanticheat_eos";
     service_binary = "/usr/local/bin/${service_name}";
     service_libraries = [
-      pkgs.systemd
+      config.systemd.package
       pkgs.stdenv.cc.cc.lib
     ];
   in {
