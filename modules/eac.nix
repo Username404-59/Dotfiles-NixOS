@@ -24,7 +24,7 @@
       "lsm=landlock,lockdown,yama,integrity,bpf"
       "iommu.passthrough=0"
       "intel_iommu=on"
-      "amd_iommu=on"
+      "amd_iommu=force_isolation"
       "module.sig_enforce=1"
       "sysctl.kernel.kexec_load_disabled=1"
 
