@@ -21,7 +21,6 @@
 
     boot.kernelParams = lib.mkAfter [
       "lockdown=integrity"
-      "lsm=landlock,lockdown,yama,integrity,bpf"
       "iommu.passthrough=0"
       "intel_iommu=on"
       "amd_iommu=force_isolation"
@@ -29,6 +28,13 @@
       "sysctl.kernel.kexec_load_disabled=1"
 
       "cpufreq.default_governor=${if isLaptop then "schedutil" else "performance"}" # See below
+    ];
+    security.lsm = lib.mkForce [
+      "landlock"
+      "lockdown"
+      "yama"
+      "integrity"
+      "bpf"
     ];
     boot.kexec.enable = false;
 
