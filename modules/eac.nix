@@ -1,7 +1,13 @@
-{ pkgs, lib, config, isLaptop, ... }:
+{ pkgs, lib, config, isLaptop, nixtamal, ... }:
 
 {
   systemd.package = pkgs.cachyosKernels.systemd-with-signed-bootloader;
+
+  systemd.tmpfiles.rules = let
+    cachyos-eac-signing-key = pkgs.callPackage "${nixtamal.nix-cachyos-kernel}/eac/cachyos-key.nix" {};
+  in [
+    "C ${config.boot.loader.efi.efiSysMountPoint}/cachyos-eac-ca.der 0644 root root - ${cachyos-eac-signing-key}/cachyos-eac-ca.der"
+  ];
 
   specialisation.easy-anti-cheat.configuration = { # TODO Include in default config when NixOS finally supports secureboot with its own keys
     boot.kernelPackages = lib.mkOverride 49 pkgs.cachyosKernels.linuxPackages-cachyos-eac;
