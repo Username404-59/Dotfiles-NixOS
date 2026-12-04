@@ -1,4 +1,4 @@
-{ pkgs, lib, config, isLaptop, nixtamal, options, ... }:
+{ pkgs, lib, config, isLaptop, nixtamal, ... }:
 
 {
   systemd.package = pkgs.cachyosKernels.systemd-with-signed-bootloader;
