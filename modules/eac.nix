@@ -98,4 +98,18 @@
       };
     };
   };
+
+  # To sign my other kernels
+  boot.loader.systemd-boot.extraInstallCommands = lib.mkAfter ''
+    for entry in "${config.boot.loader.efi.efiSysMountPoint}"/loader/entries/nixos*.conf; do
+      [ -f "$entry" ] || continue
+      if ${pkgs.gnugrep}/bin/grep -Fq ' (easy-anti-cheat)' "$entry"; then
+        continue
+      fi
+
+      kernel="$(${pkgs.gawk}/bin/awk '$1 == "linux" { print $2; exit }' "$entry")"
+      [ -n "$kernel" ] || continue
+      ${pkgs.sbctl}/bin/sbctl sign --save "${config.boot.loader.efi.efiSysMountPoint}$kernel"
+    done
+  '';
 }
