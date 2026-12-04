@@ -45,7 +45,7 @@
     };
 
     nvidia.open = true;
-    nvidia.branch = "bleeding_edge";
+    nvidia.branch = "latest";
 
     enableAllFirmware = true;
 
