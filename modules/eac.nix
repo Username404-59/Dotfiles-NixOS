@@ -32,7 +32,7 @@
     boot.extraModulePackages = lib.mkForce [ nvidia_module ];
 
     boot.kernelParams = lib.mkAfter [
-      "amd_iommu=force_isolation"
+      #"amd_iommu=force_isolation" # Unneeded as of writing because EAC lets amd gpu bypass it
       "cpufreq.default_governor=${if isLaptop then "schedutil" else "performance"}"
     ];
     powerManagement.cpuFreqGovernor = lib.mkForce null;
