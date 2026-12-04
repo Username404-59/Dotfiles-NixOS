@@ -1,4 +1,4 @@
-{ pkgs, lib, config, isLaptop, nixtamal, ... }:
+{ pkgs, lib, config, isLaptop, nixtamal, options, ... }:
 
 {
   systemd.package = pkgs.cachyosKernels.systemd-with-signed-bootloader;
@@ -16,6 +16,12 @@
   ];
 
   specialisation.easy-anti-cheat.configuration = let # TODO Include in default config when NixOS finally supports secureboot with its own keys
+    kernel_packages = pkgs.cachyosKernels.linuxPackages-cachyos-eac;
+
+    nvidia_branch = "latest";
+    nvidia_package = config.boot.kernelPackages.nvidiaPackages.latest;
+    nvidia_module = kernel_packages.nvidiaPackages.latest.open;
+
     service_name = "easyanticheat_eos";
     service_binary = "/usr/local/bin/${service_name}";
     service_libraries = [
@@ -23,8 +29,9 @@
       pkgs.stdenv.cc.cc.lib
     ];
   in {
-    boot.kernelPackages = lib.mkOverride 49 pkgs.cachyosKernels.linuxPackages-cachyos-eac;
-    hardware.nvidia.package = lib.mkForce config.boot.kernelPackages.nvidiaPackages.latest;
+    boot.kernelPackages = lib.mkOverride 49 kernel_packages;
+    hardware.nvidia.package = lib.mkForce nvidia_package;
+    hardware.nvidia.branch = lib.mkForce nvidia_branch;
 
     boot.kernelParams = lib.mkAfter [
       "lockdown=integrity"
@@ -47,7 +54,8 @@
 
     # Can't build anything since this is a repackaged binary kernel
     boot.kernelPatches = lib.mkForce [ ];
-    boot.extraModulePackages = lib.mkForce [ ];
+    # Removes out-of-tree modules except nvidia
+    boot.extraModulePackages = lib.mkForce [ nvidia_module ];
 
     # Other stuff broken by binary repackage
     powerManagement.cpuFreqGovernor = lib.mkForce null; # non-null values pull in cpupower which is broken
