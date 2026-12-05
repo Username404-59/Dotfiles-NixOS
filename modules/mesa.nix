@@ -9,5 +9,8 @@
   };
 
   # https://docs.mesa3d.org/envvars.html#:~:text=RADV%5FPERFTEST
-  environment.sessionVariables.RADV_PERFTEST = lib.mkIf (!isLaptop) "nogttspill";
+  environment.sessionVariables = {
+    RADV_PERFTEST = lib.mkIf (!isLaptop) "nogttspill";
+    RADV_EXPERIMENTAL = "transfer_queue";
+  };
 }
