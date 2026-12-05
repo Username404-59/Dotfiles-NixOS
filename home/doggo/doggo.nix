@@ -71,7 +71,7 @@
     (import "${nixtamal.hytale-launcher}/package.nix" { inherit pkgs; }).hytale-launcher
     (epic-games-launcher.override {
       extraEnv = steam_env // {
-        VKD3D_CONFIG = "single_queue,no_descriptor_heap"; # TODO Remove when async queue etc don't break anymore with e.g fortnite
+        VKD3D_CONFIG = "no_descriptor_heap"; # TODO Remove when it doesn't break anymore with e.g fortnite
       };
     })
 
