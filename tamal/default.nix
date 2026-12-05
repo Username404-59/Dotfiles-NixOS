@@ -40,7 +40,7 @@ let
 	};
 
 	local-patches = {
-		"ableton-linux_workaround" = ./patches/ableton-linux_workaround.patch;"hypr-dynamic-cursors_update" = ./vendored_patches/hypr-dynamic-cursors_update.patch;"kservice_fix" = ./patches/kservice_fix.patch;
+		"ableton-linux_workaround" = ./patches/ableton-linux_workaround.patch;"epic-games-launcher_update" = ./vendored_patches/epic-games-launcher_update.patch;"hypr-dynamic-cursors_update" = ./vendored_patches/hypr-dynamic-cursors_update.patch;"kservice_fix" = ./patches/kservice_fix.patch;
 	};
 
 	try-fetch = input-name: fetcher:
