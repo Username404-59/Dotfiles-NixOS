@@ -143,7 +143,6 @@ in
           (lib.generators.mkLuaInline ''
             function()
               ${lib.optionalString isLaptop ''
-                hl.exec_cmd("${uwsm} swaybg -c 000000 -o '*'")
                 hl.exec_cmd('${battery_check} && ${hyprctl} eval ' .. [['${border_no_loop_lua}']])
               ''}
               ${builtins.concatStringsSep "\n  " (builtins.map (cmd:
@@ -257,8 +256,10 @@ in
 
         misc = {
           middle_click_paste = false;
-          force_default_wallpaper = 1;
-          disable_hyprland_logo = false;
+          force_default_wallpaper = 0;
+          disable_hyprland_logo = true;
+          background_color = "rgb(000000)";
+          disable_splash_rendering = true;
         };
 
         ecosystem.no_donation_nag = true;
