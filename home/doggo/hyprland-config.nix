@@ -409,13 +409,6 @@ in
             pin        = false;
           };
         }
-        {
-          name = "cm_workaround";
-          match.class = match_list [
-            "org.vinegarhq.Sober"
-          ];
-          no_auto_hdr = true;
-        }
         # Chromakey with Catppuccin Mocha Base (the hex values each divided by 255 -> 0.1176, 0.1176, 0.1804)
         {
           name = "transparency";
