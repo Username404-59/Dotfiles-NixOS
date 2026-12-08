@@ -128,8 +128,8 @@ in
           output = "eDP-1";
           scale = 1.5;
           cm = "hdredid"; bitdepth = 10;
-          min_luminance = 0.0; max_luminance = 2000;
-          sdr_min_luminance = 0.005; sdr_max_luminance = 350; # 106?
+          min_luminance = 0.0; max_luminance = 600; max_avg_luminance = 400;
+          sdr_min_luminance = 0.005; sdr_max_luminance = 350;
           sdrsaturation = 1.0; # 1.175? 0.975?
           #sdrbrightness = 1.1; # 1.2625? 0.975?
         })
