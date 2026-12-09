@@ -1,4 +1,4 @@
-{"v":"2.0.0"
+{"v":"2.0.1"
 ,"i":{
 "nixpkgs":{"sn":"nixpkgs-src","kd":[1,{"ft":0,"ur":"https://github.com/NixOS/nixpkgs/archive/f13cc2263db2091fb4650f8029eb334455cbde33.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA="},"fv":"f13cc2263db2091fb4650f8029eb334455cbde33","ps":[]}
 ,"ableton":{"sn":"ableton-src","kd":[0,{"ft":0,"ur":"https://cdn-downloads.ableton.com/channels/12.4.16/ableton_live_lite_12.4.16_64.zip","ms":[]}],"ha":{"al":2,"vl":"blake3-AkH4FZWfFz0hMMZJfJ9OIYqrbjmsMWY+Ake9A0IRP4Y="},"fv":"12.4.16","ps":[]}
