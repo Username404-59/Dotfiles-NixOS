@@ -6,8 +6,8 @@
     "${nixtamal.nix-cachyos-kernel}/eac/modules/epic-eac.nix"
   ];
 
-  # To make sure it is present even without EAC stuff enabled
-  systemd.package = lib.mkForce pkgs.cachyosKernels.systemd-with-signed-bootloader;
+  # For signed systemd
+  cachyos-eac.enableBootloader = true;
 
   /*
   * sudo sbctl create-keys
