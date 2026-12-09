@@ -54,7 +54,6 @@
     nixpkgs-review
     scrcpy qtscrcpy
     ascii-draw
-    calibre
 
     # Gaming packages:
     (rsi-launcher.override {
@@ -168,6 +167,8 @@
         obs-vkcapture
       ];
     };
+
+    calibre.enable = true;
 
     # To show indications when a command is not found but exists in pkgs
     nix-index.enable = true;
