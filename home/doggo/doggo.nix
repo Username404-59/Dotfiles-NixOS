@@ -54,6 +54,7 @@
     nixpkgs-review
     scrcpy qtscrcpy
     ascii-draw
+    calibre
 
     # Gaming packages:
     (rsi-launcher.override {
