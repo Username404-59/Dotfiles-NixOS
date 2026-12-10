@@ -466,6 +466,15 @@ in
           '';
         }
       ];
+
+      # Layer rules
+      layer_rule = [
+        {
+          match.namespace = "^rofi$";
+          blur = true;
+          ignore_alpha = 0.3;
+        }
+      ];
     };
   };
 

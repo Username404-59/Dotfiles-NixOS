@@ -1,8 +1,11 @@
 { ... }:
 
 {
+  catppuccin.rofi.enable = false;
+
   programs.rofi = {
     enable = true;
+    theme = ./rofi_theme/spotlight-dark.rasi;
 
     settings = {
       font = "mono 12";
