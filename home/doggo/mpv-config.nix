@@ -7,29 +7,37 @@ in
   programs.mpv = {
     enable = true;
 
-    config = let
-      primary_monitor = builtins.head config.wayland.windowManager.hyprland.settings.monitor;
-      isHDR = builtins.hasAttr "cm" primary_monitor && lib.hasPrefix "hdr" primary_monitor.cm;
-    in {
-      glsl-shaders = "${shaders}/Anime4K_Clamp_Highlights.glsl:${shaders}/Anime4K_Restore_CNN_VL.glsl:${shaders}/Anime4K_Upscale_CNN_x2_VL.glsl:${shaders}/Anime4K_AutoDownscalePre_x2.glsl:${shaders}/Anime4K_AutoDownscalePre_x4.glsl:${shaders}/Anime4K_Upscale_CNN_x2_M.glsl";
+    config = {
       vo = "gpu-next";
       gpu-context = "waylandvk";
       gpu-api = "vulkan";
       hwdec = "vulkan";
       deband = "yes";
-      target-colorspace-hint-mode = lib.mkIf isHDR "source";
 
       # HDR -> SDR
       tone-mapping = "st2094-40";
       tone-mapping-knee-adaptation = 0.4;
       tone-mapping-knee-minimum = 0.1;
       tone-mapping-knee-maximum = 0.8;
-      # SDR -> HDR
-      target-trc = lib.mkIf isHDR "scrgb";
-      inverse-tone-mapping = lib.mkIf isHDR "yes";
 
       # Stuff needed for ModernZ
       watch-later-options-remove = "sub-pos";
+    };
+
+    profiles = let
+      primary_monitor = builtins.head config.wayland.windowManager.hyprland.settings.monitor;
+      isHDR = builtins.hasAttr "cm" primary_monitor && lib.hasPrefix "hdr" primary_monitor.cm;
+    in {
+      on-hdr-monitor = lib.optionalAttrs isHDR {
+        profile-cond = "display_names[1] == '${primary_monitor.output}'";
+        profile-restore = "copy-equal";
+
+        target-colorspace-hint-mode = "source";
+
+        # SDR -> HDR
+        target-trc = "scrgb";
+        inverse-tone-mapping = "yes";
+      };
     };
 
     package = (
