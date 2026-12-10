@@ -28,7 +28,7 @@ in
       primary_monitor = builtins.head config.wayland.windowManager.hyprland.settings.monitor;
       isHDR = builtins.hasAttr "cm" primary_monitor && lib.hasPrefix "hdr" primary_monitor.cm;
     in {
-      on-hdr-monitor = lib.optionalAttrs isHDR {
+      on-hdr-monitor = lib.mkIf isHDR {
         profile-cond = "display_names[1] == '${primary_monitor.output}'";
         profile-restore = "copy-equal";
 
