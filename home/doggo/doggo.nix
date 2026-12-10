@@ -38,8 +38,8 @@
     qalculate-qt
     mission-center
     ani-cli
-    jetbrains.idea
-    jetbrains.clion
+    intellij-idea
+    clion
     #androidStudioPackages.canary.full
     #androidStudioForPlatformPackages.canary # Android studio but better for AOSP dev
     #git-repo # Android dev tool
