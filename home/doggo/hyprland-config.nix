@@ -100,7 +100,7 @@ in
       enable = false; # Conflicts with UWSM
     };
     plugins = with pkgs.hyprlandPlugins; [
-      (functions.mkUnstable hypr-darkwindow) # TODO Stop using git version when 0.57.0 version is made
+      hypr-darkwindow
       hypr-dynamic-cursors
     ];
     settings.config.plugin = {
