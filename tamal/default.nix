@@ -40,7 +40,7 @@ let
 	};
 
 	local-patches = {
-		"ableton-linux_workaround" = ./patches/ableton-linux_workaround.patch;"kservice_fix" = ./patches/kservice_fix.patch;
+		"ableton-linux_workaround" = ./patches/ableton-linux_workaround.patch;"kservice_fix" = ./patches/kservice_fix.patch;"spotneotify_fix" = ./vendored_patch/spotneotify_fix.patch;
 	};
 
 	try-fetch = input-name: fetcher:

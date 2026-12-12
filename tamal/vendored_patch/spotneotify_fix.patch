@@ -1,0 +1,22 @@
+diff --git a/user.css b/user.css
+index da09584..3f0bac3 100644
+--- a/user.css
++++ b/user.css
+@@ -704,7 +704,7 @@
+     background-size: auto 128px;
+     background-position: center;
+     background-repeat: repeat-x;
+-    background-image: url('https://i.postimg.cc/LqZq1B7R/mid-res-scs-v1-hallway-cropped-v2.gif');
++    background-image: url('https://i.postimg.cc/vQsXgj1v/mid-res-scs-v1-hallway-cropped-v2.gif');
+     z-index: 0;
+ }
+ 
+@@ -715,7 +715,7 @@
+     background-size: auto 128px;
+     background-position: center;
+     background-repeat: repeat-x;
+-    background-image: url('https://i.postimg.cc/LqZq1B7R/mid-res-scs-v1-hallway-cropped-v2.gif');
++    background-image: url('https://i.postimg.cc/vQsXgj1v/mid-res-scs-v1-hallway-cropped-v2.gif');
+     box-shadow: inset 0 0 0 99999px rgba(0, 0, 0, 0.4);
+ }
+ */

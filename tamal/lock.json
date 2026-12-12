@@ -23,7 +23,9 @@
 ,"nixcord":{"sn":"nixcord-src","kd":[2,{"ft":0,"rp":"https://github.com/FlameFlag/nixcord.git","ms":[],"rf":[1,"main"],"dt":"2026-12-11T18:25:00+02:00","sm":false,"lf":false,"rv":"454ef6a0e74423217eb9341620cef71960ed111c"}],"ha":{"al":2,"vl":"blake3-3sVGAMeyGrHfuJd66hH1KJDzyCSQUNJuFARcTR92TBc="},"fv":"454ef6a0e74423217eb9341620cef71960ed111c","ps":[]}
 ,"nixvim":{"sn":"nixvim-src","kd":[2,{"ft":0,"rp":"https://github.com/nix-community/nixvim.git","ms":[],"rf":[1,"main"],"dt":"2026-12-08T22:11:13Z","sm":false,"lf":false,"rv":"7a670a66c735f4d27b61975625582d535ae85644"}],"ha":{"al":2,"vl":"blake3-dCEzsmN8Q5c6D0QRkVBWZrquw7u59mVyIH1LXkVapTk="},"fv":"7a670a66c735f4d27b61975625582d535ae85644","ps":[]}
 ,"qylock":{"sn":"qylock-src","kd":[1,{"ft":0,"ur":"https://github.com/Darkkal44/qylock/archive/4bf1400a0383695fb6d3e12b28c35f996a3db9a4.tar.gz","ms":[],"ex":null}],"ha":{"al":2,"vl":"blake3-1YqlUsbOJT8gB1YgwPwHBtuOJe7XGWXw4wFBjWINLbo="},"fv":"4bf1400a0383695fb6d3e12b28c35f996a3db9a4","ps":[]}
-,"spotneotify":{"sn":"spotneotify-src","kd":[2,{"ft":0,"rp":"https://github.com/0lswitcher/spotneotify.git","ms":[],"rf":[1,"main"],"dt":"2026-07-03T16:33:46-05:00","sm":false,"lf":false,"rv":"7724f15679ae709487bb222e4c62235cfa9d5182"}],"ha":{"al":2,"vl":"blake3-yKr7DmcdWVt+VC1CuxU81APwpZL3d9LMT1mYWQPTNX0="},"fv":"7724f15679ae709487bb222e4c62235cfa9d5182","ps":[]}
+,"spotneotify":{"sn":"spotneotify-src","kd":[2,{"ft":0,"rp":"https://github.com/0lswitcher/spotneotify.git","ms":[],"rf":[1,"main"],"dt":"2026-07-03T16:33:46-05:00","sm":false,"lf":false,"rv":"7724f15679ae709487bb222e4c62235cfa9d5182"}],"ha":{"al":2,"vl":"blake3-yKr7DmcdWVt+VC1CuxU81APwpZL3d9LMT1mYWQPTNX0="},"fv":"7724f15679ae709487bb222e4c62235cfa9d5182","ps":["spotneotify_fix"]}
 }
-,"p":{}
+,"p":{
+"spotneotify_fix":{"ur":"https://patch-diff.githubusercontent.com/raw/0lswitcher/spotneotify/pull/1.patch","ha":{"al":2,"vl":"blake3-OKQ1xRTNgRJa95GNyvvKJJXeblS7RCTeSv78mxU9AL8="},"fv":null,"sn":"spotneotify_fix-patch"}
+}
 }

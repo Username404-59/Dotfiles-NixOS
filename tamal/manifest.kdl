@@ -5,6 +5,7 @@ default-vendor-patch #true
 patches {
   kservice_fix "./patches/kservice_fix.patch"
   ableton-linux_workaround "./patches/ableton-linux_workaround.patch"
+  spotneotify_fix "https://patch-diff.githubusercontent.com/raw/0lswitcher/spotneotify/pull/1.patch" // TODO Remove when merged
 }
 
 inputs {
@@ -88,6 +89,7 @@ inputs {
       repository "https://github.com/0lswitcher/spotneotify.git"
       branch "main"
     }
+    patches spotneotify_fix
   }
   nix-amd-ai {
     git {
