@@ -29,7 +29,9 @@
     cachyos-eac.enable = true;
 
     boot.kernelPackages = lib.mkOverride 49 kernel_packages;
-    boot.extraModulePackages = lib.mkForce [ nvidia_module ];
+    boot.extraModulePackages = lib.mkForce ([
+      nvidia_module
+    ] ++ lib.optional (!isLaptop) kernel_packages.r8125); # Just in case; I use it in machines/desktop/local.nix as of writing
 
     boot.kernelParams = lib.mkAfter [
       #"amd_iommu=force_isolation" # Unneeded as of writing because EAC lets amd gpu bypass it

@@ -4,13 +4,17 @@
 
   boot.extraModulePackages = with config.boot.kernelPackages; [
     nct6687d
+    r8125
   ];
 
   boot.kernelModules = [
     "nct6687" # d disappears in actual module name
+    "r8125" # Replaces r8169
   ];
 
-  boot.blacklistedKernelModules = [];
+  boot.blacklistedKernelModules = [
+    "r8169"
+  ];
 
   # TODO: Remove this if my laptop & desktop ever end up having the same microarchitecture
   boot.kernelPackages = lib.mkForce pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-x86_64-v3;
