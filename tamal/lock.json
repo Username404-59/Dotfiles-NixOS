@@ -1,6 +1,6 @@
 {"v":"2.0.1"
 ,"i":{
-"nixpkgs":{"sn":"nixpkgs-src","kd":[1,{"ft":0,"ur":"https://github.com/NixOS/nixpkgs/archive/a349d4b3ce421fa2a68b233bf13609665ebf0884.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y="},"fv":"a349d4b3ce421fa2a68b233bf13609665ebf0884","ps":[]}
+"nixpkgs":{"sn":"nixpkgs-src","kd":[1,{"ft":0,"ur":"https://github.com/NixOS/nixpkgs/archive/a349d4b3ce421fa2a68b233bf13609665ebf0884.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y="},"fv":"a349d4b3ce421fa2a68b233bf13609665ebf0884","ps":["ani-cli_update"]}
 ,"ableton":{"sn":"ableton-src","kd":[0,{"ft":0,"ur":"https://cdn-downloads.ableton.com/channels/12.4.17/ableton_live_lite_12.4.17_64.zip","ms":[]}],"ha":{"al":2,"vl":"blake3-7qpQTfgJuec/JpLvqIbEXIZi6Zhbl7u5+EyOZAw3y9E="},"fv":"12.4.17","ps":[]}
 ,"ableton-linux":{"sn":"ableton-linux-src","kd":[2,{"ft":0,"rp":"https://github.com/shibco/ableton-linux.git","ms":[],"rf":[1,"main"],"dt":"2026-10-25T10:52:02+01:00","sm":false,"lf":false,"rv":"1b1f596d17bb86675117f2ec315acd21b143e88c"}],"ha":{"al":2,"vl":"blake3-asjNN99W/4X6ATOcvyzxGCm63J5JX4EuI352+3modpI="},"fv":"1b1f596d17bb86675117f2ec315acd21b143e88c","ps":["ableton-linux_workaround"]}
 ,"catppuccin":{"sn":"catppuccin-src","kd":[1,{"ft":0,"ur":"https://github.com/catppuccin/nix/archive/7a08da8dcaba5ac932ac3365a5dec0be3c594b70.tar.gz","ms":[],"ex":null}],"ha":{"al":2,"vl":"blake3-Vpxh1cNBb/Prbaj2su+C4DAvBejzYyaj+HStK4Ux8t0="},"fv":"7a08da8dcaba5ac932ac3365a5dec0be3c594b70","ps":[]}
@@ -26,6 +26,7 @@
 ,"spotneotify":{"sn":"spotneotify-src","kd":[2,{"ft":0,"rp":"https://github.com/0lswitcher/spotneotify.git","ms":[],"rf":[1,"main"],"dt":"2026-07-03T16:33:46-05:00","sm":false,"lf":false,"rv":"7724f15679ae709487bb222e4c62235cfa9d5182"}],"ha":{"al":2,"vl":"blake3-yKr7DmcdWVt+VC1CuxU81APwpZL3d9LMT1mYWQPTNX0="},"fv":"7724f15679ae709487bb222e4c62235cfa9d5182","ps":["spotneotify_fix"]}
 }
 ,"p":{
-"spotneotify_fix":{"ur":"https://patch-diff.githubusercontent.com/raw/0lswitcher/spotneotify/pull/1.patch","ha":{"al":2,"vl":"blake3-OKQ1xRTNgRJa95GNyvvKJJXeblS7RCTeSv78mxU9AL8="},"fv":null,"sn":"spotneotify_fix-patch"}
+"ani-cli_update":{"ur":"https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/593373.patch","ha":{"al":2,"vl":"blake3-QDkZpE4uEY6gk9xH0q0hipBW8S2oR1vQ5Db86E64D+Q="},"fv":null,"sn":"ani-cli_update-patch"}
+,"spotneotify_fix":{"ur":"https://patch-diff.githubusercontent.com/raw/0lswitcher/spotneotify/pull/1.patch","ha":{"al":2,"vl":"blake3-OKQ1xRTNgRJa95GNyvvKJJXeblS7RCTeSv78mxU9AL8="},"fv":null,"sn":"spotneotify_fix-patch"}
 }
 }
