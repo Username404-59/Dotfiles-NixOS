@@ -492,7 +492,7 @@ in
       }
       {
         time = "21:45";
-        temperature = if isLaptop then 4150 else 3333;
+        temperature = if isLaptop then 4150 else 4750;
       }
     ];
   };
