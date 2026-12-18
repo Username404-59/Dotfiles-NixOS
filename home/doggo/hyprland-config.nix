@@ -121,17 +121,17 @@ in
         ({
           # Desktop settings
           output = "DP-3";
-          mode = "highres";
+          mode = "3440x1440@360.00Hz";
           position = "0x0"; scale = 1; vrr = 2;
-        } // lib.optionalAttrs isLaptop {
-          # Laptop settings
-          output = "eDP-1";
-          scale = 1.5;
           cm = "hdredid"; bitdepth = 10;
           min_luminance = 0.0; max_luminance = 600; max_avg_luminance = 400;
           sdr_min_luminance = 0.005; sdr_max_luminance = 350;
           sdrsaturation = 1.0; # 1.175? 0.975?
           #sdrbrightness = 1.1; # 1.2625? 0.975?
+        } // lib.optionalAttrs isLaptop {
+          # Laptop settings
+          output = "eDP-1";
+          scale = 1.5;
         })
         { output = ""; mode = "highres"; position = if isLaptop then "auto-right" else "auto-left"; scale = 1; }
       ];
