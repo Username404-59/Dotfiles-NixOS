@@ -131,6 +131,7 @@ in
         } // lib.optionalAttrs isLaptop {
           # Laptop settings
           output = "eDP-1";
+          mode = "highres";
           scale = 1.5;
         })
         { output = ""; mode = "highres"; position = if isLaptop then "auto-right" else "auto-left"; scale = 1; }
