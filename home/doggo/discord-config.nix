@@ -1,4 +1,4 @@
-{ nixtamal, isLaptop, functions, pkgs, ... }:
+{ nixtamal, isLaptop, pkgs, ... }:
 
 let
   nixcord = import nixtamal.nixcord { nixpkgs = nixtamal.nixpkgs; };
@@ -8,13 +8,9 @@ in
 
   programs.nixcord = {
     enable = true;
-    discord = {
-      package = functions.wrapWithNoPreload nixcord.packages.discord true;
-      branches = [ "stable" ];
-      openASAR.enable = true;
-      equicord.enable = true;
-      krisp.enable = true;
-      commandLineArgs = [ ];
+    discord.phoenix = {
+      enable = true;
+      clientMod = "equicord";
     };
 
     quickCss = builtins.readFile ./discord_css/myClearVisionV7.css;
@@ -24,7 +20,7 @@ in
       transparent = true;
       disableMinSize = true;
 
-      plugins = {
+      plugins.equicordPhoenix = {
         crashHandler.enable = true;
         fakeNitro.enable = true; noNitroUpsell.enable = true;
         disableCallIdle.enable = true;
@@ -50,7 +46,6 @@ in
         noPushToTalk.enable = true;
         volumeBooster.enable = true;
         voiceRejoin.enable = true;
-        screenRecorder.enable = true;
         showHiddenChannels.enable = true;
         streamingCodecDisabler = {
           enable = true;
@@ -84,7 +79,6 @@ in
         };
         messageLoggerEnhanced.enable = true;
         blurNsfw.enable = true;
-        petpet.enable = true;
         alwaysAnimate.enable = !isLaptop;
         betterActivities.enable = true;
         betterPollDetails.enable = true;
