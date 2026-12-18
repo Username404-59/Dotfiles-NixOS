@@ -25,8 +25,14 @@ in
         bluetooth.label-show = false;
         network.label-show = false;
         power = {
-          icon-name = "ld-moon-symbolic";
+          icon-name = "ld-moon-star-symbolic";
           left-click = "${lib.getExe pkgs.kdePackages.kdialog} --warningyesno \"Vraiment mettre en veille?\" && systemctl sleep";
+        };
+        hyprsunset = {
+          left-click = "";
+          format = "{{ gamma }}";
+          scroll-up = "hyprctl hyprsunset gamma +5";
+          scroll-down = "hyprctl hyprsunset gamma -5";
         };
         notifications = {
           popup-position = "bottom-right";
@@ -65,7 +71,7 @@ in
             monitor = primary_monitor;
             right = [
               "power"
-              "brightness"
+              "hyprsunset"
               "idle-inhibit"
             ] ++ lib.optional isLaptop "battery" ++ [
               "bluetooth"
