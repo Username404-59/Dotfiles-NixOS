@@ -124,15 +124,20 @@ in
           mode = "3440x1440@360.00Hz";
           position = "0x0"; scale = 1; vrr = 2;
           cm = "hdredid"; bitdepth = 10;
-          min_luminance = 0.0; max_luminance = 600; max_avg_luminance = 400;
-          sdr_min_luminance = 0.005; sdr_max_luminance = 350;
-          sdrsaturation = 1.0; # 1.175? 0.975?
-          #sdrbrightness = 1.1; # 1.2625? 0.975?
+          min_luminance = 0.0;
+          sdr_min_luminance = 0.005; sdr_max_luminance = 300;
+
+          # monitor-specific
+          max_luminance = 519; max_avg_luminance = 315;
         } // lib.optionalAttrs isLaptop {
           # Laptop settings
           output = "eDP-1";
           mode = "highres";
           scale = 1.5;
+
+          # monitor-specific
+          max_luminance = 600; max_avg_luminance = 400;
+          sdr_max_luminance = 350;
         })
         { output = ""; mode = "highres"; position = if isLaptop then "auto-right" else "auto-left"; scale = 1; }
       ];
