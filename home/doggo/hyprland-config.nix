@@ -361,8 +361,8 @@ in
         (mkBind "XF86AudioLowerVolume"  (exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")       { locked = true; repeating = true; })
         (mkBind "XF86AudioMute"         (exec "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")      { locked = true; repeating = true; })
         (mkBind "XF86AudioMicMute"      (exec "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")    { locked = true; repeating = true; })
-        (mkBind "XF86MonBrightnessUp"   (exec "hyprctl hyprsunset gamma +5")                     { locked = true; repeating = true; })
-        (mkBind "XF86MonBrightnessDown" (exec "hyprctl hyprsunset gamma -5")                     { locked = true; repeating = true; })
+        (mkBind "XF86MonBrightnessUp"   (exec config.services.wayle.settings.modules.hyprsunset.scroll-up)   { locked = true; repeating = true; })
+        (mkBind "XF86MonBrightnessDown" (exec config.services.wayle.settings.modules.hyprsunset.scroll-down) { locked = true; repeating = true; })
 
         (mkBind "XF86AudioNext"  (exec "playerctl next")       { locked = true; })
         (mkBind "XF86AudioPause" (exec "playerctl play-pause") { locked = true; })
