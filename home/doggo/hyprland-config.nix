@@ -487,18 +487,21 @@ in
   services.hyprsunset = {
     enable = true;
     settings.profile = [
-      {
-        time = "06:30";
-        temperature = 6500;
-      }
-      {
-        time = "19:45";
-        temperature = 5300;
-      }
-      {
-        time = "21:45";
-        temperature = if isLaptop then 4150 else 4750;
-      }
+      { time = "06:30"; temperature = 4600; }
+      { time = "07:00"; temperature = 5200; }
+      { time = "07:30"; temperature = 5900; }
+      { time = "08:00"; temperature = 6500; }
+
+      { time = "17:30"; temperature = 6200; }
+      { time = "18:00"; temperature = 5900; }
+      { time = "18:30"; temperature = 5700; }
+      { time = "19:00"; temperature = 5450; }
+      { time = "19:30"; temperature = 5200; }
+      { time = "20:00"; temperature = 5000; }
+      { time = "20:30"; temperature = 4750; }
+      { time = "21:00"; temperature = 4500; }
+      { time = "21:30"; temperature = 4300; }
+      { time = "22:00"; temperature = 4150; }
     ];
   };
 
