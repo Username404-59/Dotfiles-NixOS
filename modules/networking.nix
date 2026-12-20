@@ -35,6 +35,33 @@
             esac
           '';
         }
+        { # Fixes my VPN tunnels persisting & breaking DNS
+          source = pkgs.writeShellScript "cleanup-tun" ''
+            IFACE="$1"
+            ACTION="$2"
+            NMCLI="${config.networking.networkmanager.package}/bin/nmcli"
+            IP="${pkgs.iproute2}/bin/ip"
+            AWK="${pkgs.gawk}/bin/awk"
+            LOGGER="${pkgs.util-linux}/bin/logger"
+
+            case "$ACTION" in
+              vpn-down)
+                for TUN in $($IP -o link show | $AWK -F': ' '/: tun[0-9]+:/ {print $2}'); do
+                  $LOGGER -t cleanup-tun-nmcli "Deleting tunnel device via nmcli: $TUN"
+                  $NMCLI device delete "$TUN" 2>/dev/null || true
+                done
+                ;;
+              down)
+                case "$IFACE" in
+                   tun[0-9]*)
+                     $LOGGER -t cleanup-tun-nmcli "Deleting tunnel device via nmcli: $IFACE"
+                     $NMCLI device delete "$IFACE" 2>/dev/null || true
+                    ;;
+                esac
+                ;;
+            esac
+          '';
+        }
       ];
     };
 
