@@ -28,7 +28,7 @@
   ];
 
   boot.kernelParams = [
-    "drm.edid_firmware=HDMI-A-4:edid/PHL_243V5_OC_77MHZ.bin"
+    "drm.edid_firmware=HDMI-A-5:edid/PHL_243V5_OC_77MHZ.bin"
   ];
 
   programs.coolercontrol.enable = true;
