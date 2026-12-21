@@ -189,7 +189,7 @@ in
           new_render_scheduling = true;
           async_commit = true;
 
-          use_shader_blur_blend = true;
+          use_shader_blur_blend = config.wayland.windowManager.hyprland.settings.config.decoration.blur.proportional;
 
           cm_auto_hdr = 2;
           non_shader_cm = 2;
@@ -221,7 +221,7 @@ in
           blur = {
             enabled = true;
             popups = true;
-            proportional = false; # TODO Change to this when fixed for firefox: config.wayland.windowManager.hyprland.settings.config.render.use_shader_blur_blend; # Needed as of writing: https://wiki.hypr.land/0.57.0/configuring/core/config-options/#:~:text=proportional
+            proportional = false; # TODO Change to true when fixed for firefox
             size = 5;
             passes = 4;
             new_optimizations = true;
