@@ -1,4 +1,4 @@
-{ config, pkgs, nixtamal, functions, lib, isLaptop, ... }:
+{ config, pkgs, nixtamal, functions, lib, ... }:
 
 let
   shaders = "${pkgs.anime4k}";
