@@ -1,4 +1,4 @@
-{ config, pkgs, nixtamal, functions, lib, ... }:
+{ config, pkgs, nixtamal, functions, lib, isLaptop, ... }:
 
 let
   shaders = "${pkgs.anime4k}";
@@ -32,10 +32,9 @@ in
         profile-cond = "display_names[1] == '${primary_monitor.output}'";
         profile-restore = "copy-equal";
 
-        target-colorspace-hint-mode = "source";
+        target-colorspace-hint-mode = "source-dynamic";
 
         # SDR -> HDR
-        target-trc = "scrgb";
         inverse-tone-mapping = "yes";
       };
     };
