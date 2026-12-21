@@ -194,6 +194,7 @@ in
           cm_auto_hdr = 2;
           non_shader_cm = 2;
           non_shader_cm_interop = 1;
+          cm_sdr_eotf = "gamma22";
         };
 
         quirks.skip_non_kms_dmabuf_formats = true; # Fixes some issues with direct_scanout
