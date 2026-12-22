@@ -1,4 +1,4 @@
-{ config, pkgs, nixtamal, functions, localPackagesOverlay, steam_env, lib, importFlake, ... }:
+{ config, pkgs, nixtamal, functions, hyprlandOverlay, localPackagesOverlay, steam_env, lib, importFlake, ... }:
 
 {
   home.username = "doggo";
@@ -21,6 +21,7 @@
   nixpkgs.overlays = [
     (import nixtamal.dolphin-overlay)
     (importFlake nixtamal.nix-citizen).overlays.default
+    hyprlandOverlay
     localPackagesOverlay
   ];
 
