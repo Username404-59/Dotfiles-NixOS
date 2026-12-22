@@ -165,6 +165,12 @@
         obs-vaapi
         obs-gstreamer
         obs-vkcapture
+        distroav
+        obs-move-transition
+        advanced-scene-switcher
+        obs-source-clone
+        obs-aitum-multistream
+        input-overlay
       ];
     };
 
