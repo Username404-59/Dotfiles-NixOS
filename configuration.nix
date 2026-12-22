@@ -31,6 +31,14 @@ let
     directory   = ./local_packages;
   };
 
+  hyprlandOverlay = lib.composeManyExtensions [
+    (importFlake nixtamal.hyprland).overlays.hyprland-packages
+    (importFlake nixtamal.hyprland).overlays.hyprland-extras
+    (final: prev: {
+      hyprlandPlugins.hypr-darkwindow = functions.mkUnstable prev.hyprlandPlugins.hypr-darkwindow;
+    })
+  ];
+
   pkgs = import nixtamal.nixpkgs {
     config.allowUnfree = true;
     overlays = with nixtamal; [
@@ -42,11 +50,10 @@ let
       (importFlake nix-citizen).overlays.steamcompattools
       # AMD AI overlay
       (importFlake nix-amd-ai).overlays.default
+      # Hyprland-git
+      hyprlandOverlay
       # Local packages
       localPackagesOverlay
-      (final: prev: {
-        hyprland = functions.flakePackage nixtamal.hyprland-fork;
-      })
     ];
   };
 
@@ -188,7 +195,7 @@ in
   };
 
   home-manager.extraSpecialArgs = {
-    inherit nixtamal importFlake localPackagesOverlay isLaptop;
+    inherit nixtamal importFlake hyprlandOverlay localPackagesOverlay isLaptop;
   };
   home-manager.users.doggo = import ./home/doggo/doggo.nix;
 

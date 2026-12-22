@@ -83,12 +83,6 @@ let
   '';
 in
 {
-  nixpkgs.overlays = [
-    (final: prev: {
-      hyprland = functions.flakePackage nixtamal.hyprland-fork;
-    })
-  ];
-
   xdg.portal = {
     enable = true;
     config.common.default = "*";
@@ -107,15 +101,17 @@ in
     };
     plugins = with pkgs.hyprlandPlugins; [
       hypr-darkwindow
-      hypr-dynamic-cursors
+      #hypr-dynamic-cursors # TODO Remove when hyprland 0.58 is in nixpkgs
     ];
     settings.config.plugin = {
       darkwindow.load_shaders = "chromakey";
+      /*
       dynamic_cursors = {
         enabled = true;
         mode = "stretch";
         shake.enabled = true;
       };
+      */
     };
 
     extraConfig = ''
