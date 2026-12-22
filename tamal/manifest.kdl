@@ -7,8 +7,6 @@ patches {
   ableton-linux_workaround "./patches/ableton-linux_workaround.patch"
   spotneotify_fix "https://patch-diff.githubusercontent.com/raw/0lswitcher/spotneotify/pull/1.patch" // TODO Remove when merged
   ani-cli_update "https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/604240.patch" // TODO Remove when merged
-  hyprland_cm_fixes "https://patch-diff.githubusercontent.com/raw/hyprwm/Hyprland/pull/17151.patch" vendor=#false // TODO Remove when hyprland 0.58 is in nixpkgs
-  hypr-darkwindow_fix "https://patch-diff.githubusercontent.com/raw/micha4w/Hypr-DarkWindow/pull/54.patch" // TODO Remove when merged / fixed
 }
 
 inputs {
@@ -184,19 +182,17 @@ inputs {
       $ bash -c "curl -sL https://www.ableton.com/en/release-notes/live-12/ | grep -oE '12\\.[0-9]+\\.[0-9]+' | head -1"
     }
   }
-  hyprland frozen=#true { // TODO Remove when hyprland 0.58 is in nixpkgs
+  hyprland { // TODO Remove when hyprland 0.58 is in nixpkgs
     git {
       repository "https://github.com/hyprwm/Hyprland.git"
-      ref "2960ac33b2d26c2d8835ba9c0fc633977b9989ad"
+      branch "main"
     }
-    patches hyprland_cm_fixes
   }
-  hypr-darkwindow-git frozen=#true { // TODO Remove when hyprland 0.58 is in nixpkgs
+  hypr-darkwindow-git { // TODO Remove when hyprland 0.58 is in nixpkgs
     git {
       repository "https://github.com/micha4w/Hypr-DarkWindow.git"
-      ref "50dd22cd2e5fe5c7b9963a813be6b8f9f8f8448d"
+      branch "main"
     }
-    patches hypr-darkwindow_fix
   }
 
   // Other patches
