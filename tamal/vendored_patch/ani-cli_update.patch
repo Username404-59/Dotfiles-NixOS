@@ -1,5 +1,5 @@
 diff --git a/pkgs/by-name/an/ani-cli/package.nix b/pkgs/by-name/an/ani-cli/package.nix
-index d43d53aae8b86..9877d509c0a52 100644
+index d43d53aae8b864..9877d509c0a521 100644
 --- a/pkgs/by-name/an/ani-cli/package.nix
 +++ b/pkgs/by-name/an/ani-cli/package.nix
 @@ -27,13 +27,13 @@
