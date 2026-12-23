@@ -21,14 +21,15 @@
 
   # CRU screen overclocking
   hardware.firmware = [
-    (pkgs.runCommandLocal "PHL-edid-77hz" {} ''
+    (pkgs.runCommandLocal "custom-edids" {} ''
       mkdir -p $out/lib/firmware/edid
-      cp ${/disk2/Bunker/CRU/PHL_243V5_OC_77MHZ.bin} $out/lib/firmware/edid/PHL_243V5_OC_77MHZ.bin
+      cp ${./PHL_243V5_OC_77HZ.bin} $out/lib/firmware/edid/PHL_243V5_OC_77HZ.bin
+      cp ${./MO34WQC36_OC_365HZ.bin} $out/lib/firmware/edid/MO34WQC36_OC_365HZ.bin
     '')
   ];
 
   boot.kernelParams = [
-    "drm.edid_firmware=HDMI-A-5:edid/PHL_243V5_OC_77MHZ.bin"
+    "drm.edid_firmware=HDMI-A-5:edid/PHL_243V5_OC_77HZ.bin,DP-3:edid/MO34WQC36_OC_365HZ.bin"
   ];
 
   programs.coolercontrol.enable = true;
