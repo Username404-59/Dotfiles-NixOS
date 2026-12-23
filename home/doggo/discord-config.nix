@@ -8,7 +8,7 @@ in
 
   programs.nixcord = {
     enable = true;
-    discord.electron = { # TODO Switch to discord.phoenix once Equicord-2 works better
+    discord.phoenix = {
       enable = true;
       clientMod = "equicord";
     };
@@ -20,7 +20,7 @@ in
       transparent = true;
       disableMinSize = true;
 
-      plugins = { # TODO See first TODO
+      plugins.equicordPhoenix = {
         crashHandler.enable = true;
         fakeNitro.enable = true; noNitroUpsell.enable = true;
         disableCallIdle.enable = true;
