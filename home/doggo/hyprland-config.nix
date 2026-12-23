@@ -121,7 +121,7 @@ in
         ({
           # Desktop settings
           output = "DP-3";
-          mode = "3440x1440@360.00Hz";
+          mode = "3440x1440@365.00Hz";
           position = "0x0"; scale = 1; vrr = 2;
           cm = "hdredid"; bitdepth = 10;
           min_luminance = 0.0;
