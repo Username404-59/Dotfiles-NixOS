@@ -54,6 +54,7 @@
     nixpkgs-review
     scrcpy qtscrcpy
     ascii-draw
+    orca-slicer
 
     # Gaming packages:
     (rsi-launcher-umu.override {
