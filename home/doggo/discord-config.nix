@@ -11,6 +11,7 @@ in
     discord.electron = { # TODO Switch to discord.phoenix once Equicord-2 works better
       enable = true;
       clientMod = "equicord";
+      krisp.enable = true;
     };
 
     quickCss = builtins.readFile ./discord_css/myClearVisionV7.css;
