@@ -59,7 +59,7 @@
     # Gaming packages:
     (rsi-launcher-umu.override {
       protonPath = "${dw-proton-bin.steamcompattool}/";
-      launchCommand = "${lib.concatStringsSep " " (lib.mapAttrsToList (name: value: "${name}=${lib.escapeShellArg value}") steam_env)} %command% --disable-gpu --in-process-gpu";
+      launchCommand = "${lib.concatStringsSep " " (lib.mapAttrsToList (name: value: "${name}=${lib.escapeShellArg value}") steam_env)} %command% --in-process-gpu";
     })
     osu-lazer-bin
     godot
