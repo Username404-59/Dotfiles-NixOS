@@ -57,10 +57,7 @@
     orca-slicer
 
     # Gaming packages:
-    (rsi-launcher-umu.override {
-      protonPath = "${dw-proton-bin.steamcompattool}/";
-      launchCommand = "${lib.concatStringsSep " " (lib.mapAttrsToList (name: value: "${name}=${lib.escapeShellArg value}") steam_env)} %command% --in-process-gpu";
-    })
+    (rsi-launcher.override { extraEnvVars = steam_env; })
     osu-lazer-bin
     godot
     wowup-cf
