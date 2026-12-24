@@ -90,7 +90,11 @@ in
         reactionTimestamps.enable = true;
         splitLargeMessages.enable = true;
         silentMessageToggle.enable = true;
-        timezones.enable = true;
+        timezones = {
+          enable = true;
+          twentyFourHourFormat = true;
+          askedTimezone = true;
+        };
       };
     };
   };
