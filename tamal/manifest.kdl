@@ -6,7 +6,7 @@ patches {
   kservice_fix "./patches/kservice_fix.patch"
   ableton-linux_workaround "./patches/ableton-linux_workaround.patch"
   spotneotify_fix "https://patch-diff.githubusercontent.com/raw/0lswitcher/spotneotify/pull/1.patch" // TODO Remove when merged
-  ani-cli_update "https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/593373.patch" // TODO Remove when merged
+  ani-cli_update "https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/604240.patch" // TODO Remove when merged
 }
 
 inputs {

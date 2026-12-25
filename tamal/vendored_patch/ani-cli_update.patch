@@ -18,3 +18,19 @@ index d43d53aae8b864..9877d509c0a521 100644
    };
  
    nativeBuildInputs = [ makeWrapper ];
+diff --git a/pkgs/by-name/an/ani-cli/package.nix b/pkgs/by-name/an/ani-cli/package.nix
+index 9877d509c0a521..37ec9491bca7be 100644
+--- a/pkgs/by-name/an/ani-cli/package.nix
++++ b/pkgs/by-name/an/ani-cli/package.nix
+@@ -67,7 +67,10 @@
+     homepage = "https://github.com/pystardust/ani-cli";
+     description = "Cli tool to browse and play anime";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ skykanin ];
++    maintainers = with lib.maintainers; [
++      skykanin
++      yvnth
++    ];
+     platforms = lib.platforms.unix;
+     mainProgram = "ani-cli";
+     sourceProvenance = with lib.sourceTypes; [
