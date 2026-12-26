@@ -55,14 +55,10 @@ in
       ./ISO/iso.nix
     ];
 
-  nix.package =
-  # Upstream:
-  with pkgs;
+  nix.package = with pkgs;
     if lib.versionOlder nixVersions.latest.version nixVersions.git.version
     then nixVersions.git
     else nixVersions.latest;
-  # Determinate Nix:
-  #functions.flakePackage nixtamal.determinate-nix;
 
   nix.channel.enable = false; # Channels are not needed / useless with nixtamal
   nix.nixPath = [
