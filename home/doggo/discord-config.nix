@@ -1,4 +1,4 @@
-{ nixtamal, isLaptop, pkgs, ... }:
+{ nixtamal, isLaptop, pkgs, functions, ... }:
 
 let
   nixcord = import nixtamal.nixcord { nixpkgs = nixtamal.nixpkgs; };
@@ -8,10 +8,9 @@ in
 
   programs.nixcord = {
     enable = true;
-    discord.electron = { # TODO Switch to discord.phoenix once Equicord-2 works better
+    discord.phoenix = {
       enable = true;
-      clientMod = "equicord";
-      krisp.enable = true;
+      clientMod = "sunbird"; # TODO Switch to Equicord-2 once it works better
     };
 
     quickCss = builtins.readFile ./discord_css/myClearVisionV7.css;
@@ -21,7 +20,12 @@ in
       transparent = true;
       disableMinSize = true;
 
-      plugins = { # TODO See first TODO
+      plugins.sunbird = { # TODO Remove (see previous TODO)
+        fakenitro.enable = true;
+        blur-nsfw.enable = true;
+      };
+
+      plugins.equicordPhoenix = {
         crashHandler.enable = true;
         fakeNitro.enable = true; noNitroUpsell.enable = true;
         disableCallIdle.enable = true;
