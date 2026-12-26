@@ -154,6 +154,12 @@ inputs {
       | jq -r ".[0].name"
     }
   }
+  nix-jetbrains-plugins {
+    git {
+      repository "https://github.com/nix-community/nix-jetbrains-plugins.git"
+      branch "main"
+    }
+  }
 
   // Packages
   low_latency_layer-git {

@@ -38,8 +38,11 @@
     qalculate-qt
     mission-center
     ani-cli
-    intellij-idea
-    clion
+    ((import nixtamal.nix-jetbrains-plugins).lib.buildIdeWithPlugins pkgs intellij-idea [
+      #"com.intellij.clion.radler"
+      "com.jetbrains.rust"
+    ])
+    clion # TODO Remove CLion and use the IntelliJ IDEA plugin instead when finally possible
     #androidStudioPackages.canary.full
     #androidStudioForPlatformPackages.canary # Android studio but better for AOSP dev
     #git-repo # Android dev tool
