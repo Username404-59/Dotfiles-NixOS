@@ -173,4 +173,5 @@ rec {
 
   # Optimisations
   environment.memoryAllocator.provider = "mimalloc";
+  specialisation.no_mimalloc.configuration.environment.memoryAllocator.provider = lib.mkForce "libc";
 }
