@@ -35,27 +35,43 @@ let
     # With 2 modes because the first thing I wrote doesn't work for chromium...
     # Takes a package, the mode, and and env like { SOMEENVVAR = "some value" }
     wrapWithNoPreload_env = pkg: classic: env: let
+      prog = lib.getExe pkg;
+
+      bwrap_args = prog: [
+        "--dev-bind / / --tmpfs /etc"
+        "$(find /etc -mindepth 1 -maxdepth 1 ! -name 'ld-nix.so.preload' -printf ' --ro-bind %p %p')"
+        ''"''${runtime_args[@]}"''
+      ]
+      ++ map
+        (name: "--setenv ${lib.escapeShellArg name} ${lib.escapeShellArg (toString (lib.getAttr name env))}")
+        (lib.attrNames env)
+      ++ [ "-- ${lib.escapeShellArg prog} \"$@\"" ];
+
       bwrap_launcher = prog: pkgs.writeShellScript "bwrap-launcher-${pkg.pname}" ''
         # To avoid re-wrapping in case I'm already inside the sandbox
         if [[ -n "''${_NIX_NOPRELOAD_ACTIVE:-}" ]]; then
-          exec "${prog}.orig" "$@"
+          exec ${lib.escapeShellArg prog} "$@"
         fi
         export _NIX_NOPRELOAD_ACTIVE=1
 
+        # Stuff to fix wrappers like firefox
+        shopt -s nullglob
+        runtime_args=()
+        for wrapped_path in "$_NIX_NOPRELOAD_PACKAGE_ROOT"/*; do
+          name="''${wrapped_path##*/}"
+          if [[ "$name" != bin && -e "${pkg}/$name" ]]; then
+            runtime_args+=(--ro-bind "$wrapped_path" "${pkg}/$name")
+          fi
+        done
+
         exec ${lib.getExe pkgs.bubblewrap} \
-          --dev-bind / / --tmpfs /etc \
-          $(find /etc -mindepth 1 -maxdepth 1 ! -name 'ld-nix.so.preload' -printf ' --ro-bind %p %p') \
-          ${lib.concatStringsSep " " (
-            map
-            (name: "--setenv ${name} \"${lib.getAttr name env}\"")
-            (lib.attrNames env)
-          )} \
-          -- ${prog}.orig "$@"
+          ${lib.concatStringsSep " \\\n          " (bwrap_args prog)}
       '';
-      exe = baseNameOf (lib.getExe pkg);
+      exe = baseNameOf prog;
       wrapper_stuff = ''
         mv "$out/bin/${exe}" "$out/bin/${exe}.orig"
-        makeWrapper ${bwrap_launcher exe} "$out/bin/${exe}"
+        makeWrapper ${bwrap_launcher prog} "$out/bin/${exe}" \
+          --set _NIX_NOPRELOAD_PACKAGE_ROOT "$out"
       '';
       nativeBuildInputs = [
         pkgs.makeWrapper
@@ -191,5 +207,5 @@ rec {
   )];
 
   # Optimisations
-  specialisation.mimalloc.configuration.environment.memoryAllocator.provider = lib.mkForce "mimalloc";
+  environment.memoryAllocator.provider = "mimalloc";
 }

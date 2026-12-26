@@ -1,4 +1,4 @@
-{ options, config, pkgs, lib, ... }:
+{ options, config, pkgs, lib, functions, ... }:
 
 let
   lock-false = {
@@ -12,7 +12,7 @@ let
 in
 {
   programs.firefox = {
-    package = pkgs.firefox-bin;
+    package = pkgs.wrapFirefox (functions.wrapWithNoPreload pkgs.firefox-bin-unwrapped true) {};
     enable = true;
     languagePacks = [ "fr" ];
     profiles = {
