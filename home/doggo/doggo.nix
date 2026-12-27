@@ -43,6 +43,7 @@
       #"com.intellij.cmake"
       "com.jetbrains.rust"
       "com.utopia-rise.godotjvmideaplugin"
+      "io.github.salatmaster.direnv"
     ])
     clion # TODO Remove CLion and use the IntelliJ IDEA plugin instead when finally possible
     #androidStudioPackages.canary.full
