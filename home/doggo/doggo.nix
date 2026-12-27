@@ -39,7 +39,7 @@
     mission-center
     ani-cli
     ((import nixtamal.nix-jetbrains-plugins).lib.buildIdeWithPlugins pkgs intellij-idea [
-      #"com.intellij.clion.radler"
+      #"org.jetbrains.plugins.clion.radler"
       #"com.intellij.cmake"
       "com.jetbrains.rust"
       "com.utopia-rise.godotjvmideaplugin"
