@@ -78,6 +78,7 @@
         VKD3D_CONFIG = "no_descriptor_heap"; # TODO Remove when it doesn't break anymore with e.g fortnite
       };
     })
+    r2modman
 
     # Virtualisation stuff
     #winboat # TODO Uncomment when winboat v1.0.0 is released
