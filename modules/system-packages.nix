@@ -161,6 +161,11 @@ rec {
       package = pkgs.nix-serve-ng;
       openFirewall = true;
     };
+
+    hardware.openrgb = {
+      enable = !isLaptop;
+      package = pkgs.openrgb-with-all-plugins;
+    };
   };
 
   programs = {

@@ -437,6 +437,7 @@ in
             "org.qbittorrent.qBittorrent"
             "io.github.nokse22.asciidraw"
             "com.github.tchx84.Flatseal"
+            "org.openrgb.OpenRGB"
             "org.kde.*|qt.*|.*qt.*|.*Qt.*"
           ];
 
