@@ -61,6 +61,7 @@
     scrcpy qtscrcpy
     ascii-draw
     orca-slicer
+    kcc # alternative to calibre for comics / mangas. KindleGen has to be downloaded from here: https://archive.org/download/kindlegen2.9/kindlegen_linux_2.6_i386_v2_9.tar.gz
 
     # Gaming packages:
     (rsi-launcher.override { extraEnvVars = steam_env; })

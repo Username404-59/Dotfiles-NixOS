@@ -1,6 +1,6 @@
 {"v":"2.0.1"
 ,"i":{
-"nixpkgs":{"sn":"nixpkgs-src","kd":[1,{"ft":0,"ur":"https://github.com/NixOS/nixpkgs/archive/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="},"fv":"23bf3288d87fd6d46b0f2ef6e7050b770839f5d6","ps":["ani-cli_update"]}
+"nixpkgs":{"sn":"nixpkgs-src","kd":[1,{"ft":0,"ur":"https://github.com/NixOS/nixpkgs/archive/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE="},"fv":"23bf3288d87fd6d46b0f2ef6e7050b770839f5d6","ps":["ani-cli_update","kcc_update"]}
 ,"ableton":{"sn":"ableton-src","kd":[0,{"ft":0,"ur":"https://cdn-downloads.ableton.com/channels/12.4.17/ableton_live_lite_12.4.17_64.zip","ms":[]}],"ha":{"al":2,"vl":"blake3-7qpQTfgJuec/JpLvqIbEXIZi6Zhbl7u5+EyOZAw3y9E="},"fv":"12.4.17","ps":[]}
 ,"ableton-linux":{"sn":"ableton-linux-src","kd":[2,{"ft":0,"rp":"https://github.com/shibco/ableton-linux.git","ms":[],"rf":[1,"main"],"dt":"2026-10-25T10:52:02+01:00","sm":false,"lf":false,"rv":"1b1f596d17bb86675117f2ec315acd21b143e88c"}],"ha":{"al":2,"vl":"blake3-asjNN99W/4X6ATOcvyzxGCm63J5JX4EuI352+3modpI="},"fv":"1b1f596d17bb86675117f2ec315acd21b143e88c","ps":["ableton-linux_workaround"]}
 ,"catppuccin":{"sn":"catppuccin-src","kd":[1,{"ft":0,"ur":"https://github.com/catppuccin/nix/archive/866d2ed4c1f72c0ace53edfbfbc970971c635c70.tar.gz","ms":[],"ex":null}],"ha":{"al":2,"vl":"blake3-EosPvFze8teY1CNpqNEkztze9G2B3Ja+my9VJHifS90="},"fv":"866d2ed4c1f72c0ace53edfbfbc970971c635c70","ps":[]}
@@ -27,6 +27,7 @@
 }
 ,"p":{
 "ani-cli_update":{"ur":"https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/604240.patch","ha":{"al":2,"vl":"blake3-UjHlhOb6FK1tdKU86rTkCDJdjqMO7nBDOSk+CH+jy2A="},"fv":null,"sn":"ani-cli_update-patch"}
+,"kcc_update":{"ur":"https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/608738.patch","ha":{"al":2,"vl":"blake3-BEvKTTwhjo7zTgE/sAD6mFqrxHVOFjygrOnVnniMi94="},"fv":null,"sn":"kcc_update-patch"}
 ,"spotneotify_fix":{"ur":"https://patch-diff.githubusercontent.com/raw/0lswitcher/spotneotify/pull/1.patch","ha":{"al":2,"vl":"blake3-OKQ1xRTNgRJa95GNyvvKJJXeblS7RCTeSv78mxU9AL8="},"fv":null,"sn":"spotneotify_fix-patch"}
 }
 }
