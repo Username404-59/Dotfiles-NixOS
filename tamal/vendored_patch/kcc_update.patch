@@ -30,3 +30,17 @@ index 6d6e38a787b022..1f50bbfb05c3e1 100644
    # Note: python scripts wouldn't get wrapped anyway, but let's be explicit about it
    dontWrapQtApps = true;
  
+diff --git a/pkgs/by-name/kc/kcc/package.nix b/pkgs/by-name/kc/kcc/package.nix
+index 1f50bbfb05c3e1..1ad1ac488da9c4 100644
+--- a/pkgs/by-name/kc/kcc/package.nix
++++ b/pkgs/by-name/kc/kcc/package.nix
+@@ -56,6 +56,9 @@
+     "pymupdf" # Fixes an error about pymupdf-light
+   ];
+ 
++  # Python project is called KindleComicConverter but people would expect kcc
++  dontCheckPythonMetadata = true;
++
+   # Note: python scripts wouldn't get wrapped anyway, but let's be explicit about it
+   dontWrapQtApps = true;
+ 
