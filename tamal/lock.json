@@ -1,8 +1,8 @@
 {"v":"2.0.1"
 ,"i":{
-"nixpkgs":{"sn":"nixpkgs-src","kd":[1,{"ft":0,"ur":"https://github.com/NixOS/nixpkgs/archive/0a961f2ba865a8881a7689536f72d7a37a9b0c9b.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs="},"fv":"0a961f2ba865a8881a7689536f72d7a37a9b0c9b","ps":[]}
+"nixpkgs":{"sn":"nixpkgs-src","kd":[1,{"ft":0,"ur":"https://github.com/NixOS/nixpkgs/archive/11059ad89cac3bcc4be50a035eeceb52e0545eec.tar.gz","ms":[],"ex":null}],"ha":{"al":0,"vl":"sha256-TbqgSnCgbXo0j6r/7eFWSHj5cYQFL4CGfG7kNivfRgU="},"fv":"11059ad89cac3bcc4be50a035eeceb52e0545eec","ps":[]}
 ,"lanzaboote":{"sn":"lanzaboote-src","kd":[2,{"ft":0,"rp":"https://github.com/nix-community/lanzaboote.git","ms":[],"rf":[1,"master"],"dt":"2026-12-30T11:27:13Z","sm":false,"lf":false,"rv":"c2b00e2b0e7f3d2610bafd780fe7adbb04b0b5ef"}],"ha":{"al":2,"vl":"blake3-UyqisQLajGhGHo+0X4tDtW0KTh43K1xtLT4VoBjNIsc="},"fv":"c2b00e2b0e7f3d2610bafd780fe7adbb04b0b5ef","ps":[]}
-,"nix-cachyos-kernel":{"sn":"nix-cachyos-kernel-src","kd":[2,{"ft":0,"rp":"https://github.com/xddxdd/nix-cachyos-kernel.git","ms":[],"rf":[1,"release"],"dt":"2026-12-31T22:58:31Z","sm":false,"lf":false,"rv":"8949bdfce3a5e5d67f570c08fe05d3c12241913e"}],"ha":{"al":2,"vl":"blake3-nXXmjmSiuQF9dW2m5MUEI9fh2faVYcbOU7WljptSFHI="},"fv":"8949bdfce3a5e5d67f570c08fe05d3c12241913e","ps":[]}
+,"nix-cachyos-kernel":{"sn":"nix-cachyos-kernel-src","kd":[2,{"ft":0,"rp":"https://github.com/xddxdd/nix-cachyos-kernel.git","ms":[],"rf":[1,"release"],"dt":"2027-01-01T23:03:00Z","sm":false,"lf":false,"rv":"63be2a58be0f5a3502dd7c5c23f68037ee1c8f38"}],"ha":{"al":2,"vl":"blake3-mKGMPCyyjSSg8rY3Nywz+5TDdD2upCSozq6934wdsIo="},"fv":"63be2a58be0f5a3502dd7c5c23f68037ee1c8f38","ps":[]}
 ,"nix-cachyos-settings":{"sn":"nix-cachyos-settings-src","kd":[2,{"ft":0,"rp":"https://github.com/Daaboulex/cachyos-settings-nix.git","ms":[],"rf":[1,"main"],"dt":"2026-12-31T20:45:11+01:00","sm":false,"lf":false,"rv":"fb61000dee72256053afe1c6e76bf0b3f517969a"}],"ha":{"al":2,"vl":"blake3-3Gkkjw1Pd9Zgmsln7ZoZrWxFhZrU0DcS0u7NGOvRhK0="},"fv":"fb61000dee72256053afe1c6e76bf0b3f517969a","ps":[]}
 }
 ,"p":{}
